@@ -4,15 +4,20 @@ import { useState } from "react";
 import StatsCards from "./StatsCard";
 import PortfolioAndActions from "./PortfolioAndActions";
 import SectorAndInvestments from "./SectorAndInvestments";
-import MarketOverview from "./MarketOverview";
+
 import InvestorDashboard from "./Investor";
 import StatsCardsPortfolio from "./StatsCards";
 import StartupInvestments from "./StartupInvestments";
+
+
+import DocumentsDashboard from "./DocumentDashboard";
+import GlobalInsights from "./GlobalInsights";
+import AnalyticsTopCards from "./AnalyticsTopCards";
 import TokenDashboard from "./Token";
 import AnalyticsDashboard from "./AnalyticsDashboard";
-import AnalyticsSection from "./AnalyticsDashboard";
-import AnalyticsCharts from "./analyticsCharts";
-import DocumentsDashboard from "./DocumentDashboard";
+import TokenBalanceGrowth from "./TokenBalanceGrowthnew";
+
+
 
 
 function App() {
@@ -104,7 +109,7 @@ function App() {
       <StatsCards />
       <PortfolioAndActions/>
       <SectorAndInvestments/>
-      <MarketOverview/>
+      <GlobalInsights/>
     </>
   )}
    {active === "Profile" && (
@@ -133,15 +138,17 @@ function App() {
     <TokenDashboard/>
   </>
 )}
-{active === "Analytics" && (
-  <>
-    <h1 className="main-title">{titles[active]}</h1>
+{
+
+  active === "Analytics" &&(
+
+    <>
+     <h1 className="main-title">{titles[active]}</h1>
     <p className="main-subtitle">{subtitles[active]}</p>
-<AnalyticsSection/>
-<AnalyticsCharts/>
-  
-  </>
-)}
+    </>
+  )
+}
+
 {active === "Documents" && (
   <>
   <DocumentsDashboard/>

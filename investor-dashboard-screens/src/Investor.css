@@ -1,9 +1,14 @@
-/* Container Layout */
+/* GLOBAL FIX — Prevent any overflow child */
+* {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
 /* Container Layout */
 .dashboard-container {
   width: 100%;
-  max-width: 1100px; /* NEW: restrict full width */
-  margin: 0 auto; /* center content */
+  max-width: 1100px;
+  margin: 0 auto;
   min-height: 100vh;
   display: flex;
   gap: 24px;
@@ -11,7 +16,13 @@
   background: #F8F9FB;
   font-family: Inter, sans-serif;
   color: #1A1A1A;
-  /* overflow-y: hidden; */
+
+  /* prevent both X-SCROLL and scrollbar showing */
+  overflow-x: hidden !important;
+  scrollbar-width: none;
+}
+.dashboard-container::-webkit-scrollbar {
+  display: none;
 }
 
 /* Left + Right Column */
@@ -27,6 +38,13 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+
+  height: 100vh;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.right-section::-webkit-scrollbar {
+  display: none;
 }
 
 /* Header */
@@ -34,12 +52,10 @@
   font-size: 24px;
   font-weight: 600;
 }
-
 .header-sub {
   font-size: 14px;
   color: #7b7b7b;
 }
-
 .badge-verified {
   font-size: 12px;
   background: #EFEFEF;
@@ -54,23 +70,19 @@
   border-radius: 12px;
   box-shadow: 0 1px 3px rgba(0,0,0,0.06);
 }
-
 .card-content {
   padding: 24px;
 }
-
 .card-title-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 16px;
 }
-
 .card-title {
   font-size: 18px;
   font-weight: 600;
 }
-
 .edit-btn {
   color: #2563eb;
   font-size: 14px;
@@ -86,7 +98,6 @@
   gap: 16px;
   font-size: 14px;
 }
-
 .label {
   color: #7b7b7b;
   font-size: 13px;
@@ -99,12 +110,10 @@
   font-size: 12px;
   font-weight: 500;
 }
-
 .status-green {
   background: #E6F6EC;
   color: #239B56;
 }
-
 .status-yellow {
   background: #FFF6D8;
   color: #D7A000;
@@ -116,14 +125,12 @@
   color: #7b7b7b;
   text-align: center;
 }
-
 .balance-amount {
   font-size: 32px;
   font-weight: 700;
   color: #2ECC71;
   text-align: center;
 }
-
 .approve-btn {
   margin-top: 16px;
   width: 100%;
@@ -134,7 +141,6 @@
   border: none;
   cursor: pointer;
 }
-
 .approve-btn:hover {
   background: #218838;
 }
@@ -144,13 +150,11 @@
   margin-top: 12px;
   font-size: 14px;
 }
-
 .timeline-item {
   display: flex;
   justify-content: space-between;
   padding: 6px 0;
 }
-
 .timeline-date {
   color: #7b7b7b;
 }
@@ -160,40 +164,13 @@
   color: #7b7b7b;
   font-size: 14px;
 }
-/* Remove vertical scrolling and stretch full width */
-.dashboard-container {
-  overflow-y: hidden; /* hide vertical scrollbar */
-  width: 100vw;
-  scrollbar-width: none; /* Firefox */
-}
 
-/* hide scrollbar for Chrome, Edge, Safari */
-.dashboard-container::-webkit-scrollbar {
-  display: none;
-}
-
-/* Right section full height */
-.right-section {
-  height: 100vh;
-  overflow-y: hidden;
-  scrollbar-width: none;
-}
-.right-section::-webkit-scrollbar {
-  display: none;
-}
-
-/* Right section full height */
-.right-section {
-  height: 100vh;
-  overflow-y: hidden;
-}
 /* Responsive behaviour below 1000px */
 @media (max-width: 1000px) {
   .dashboard-container {
     flex-direction: column;
     width: 100%;
     overflow-y: auto;
-    height: auto;
   }
 
   .left-section,

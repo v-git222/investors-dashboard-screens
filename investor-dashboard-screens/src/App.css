@@ -22,7 +22,7 @@ html,
 body {
   overflow-x: hidden !important;
   max-width: 100% !important;
-  background: #fafafa;
+  /* background: #fafafa; */
 }
 
 /* -------------------------------------------------------------
@@ -30,10 +30,11 @@ body {
 ------------------------------------------------------------- */
 .layout-container {
   display: flex;
-  height: 100vh;
+  min-height: 100vh;   /* allow full scroll */
   width: 87rem;
-  background: #f4f5f7;
-  overflow: hidden;
+  /* background: #f4f5f7; */
+  overflow-y: auto;    /* allow content to expand */
+  overflow-x: hidden;
 }
 
 /* -------------------------------------------------------------
@@ -96,9 +97,9 @@ body {
 
 
 /* HOVER */
-.sidebar-menu li:hover {
+/* .sidebar-menu li:hover {
   background: #f4f4f4;
-}
+} */
 .main-title {
   font-size: 32px;
   font-weight: 700;

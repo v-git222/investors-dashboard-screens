@@ -1,7 +1,19 @@
 // TokenDashboard.jsx
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
+import {
+  FiCircle,
+  FiCpu,
+  FiActivity,
+  FiClock,
+  FiPieChart,
+  FiSearch,
+  FiChevronLeft,
+  FiChevronRight,
+  FiCheckCircle,
+  FiAlertCircle
+} from "react-icons/fi";
 
-/* ---------- CSS injector (single-file) ---------- */
+/* ---------- CSS injected (unchanged) ---------- */
 const styles = `
 /* TOKEN DASHBOARD - SINGLE FILE STYLES */
 .token-wrap { width:100%; max-width:1100px; margin: 20px auto; font-family: Inter, system-ui, -apple-system, 'Helvetica Neue', Arial; color:#0f1724; }
@@ -41,7 +53,7 @@ const styles = `
 .table-card { margin-top:18px; background:#fff; border-radius:12px; padding:14px; box-shadow: 0 6px 24px rgba(16,24,40,0.04); }
 .table-controls { display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:12px; }
 .filter-btn { padding:10px 14px; border-radius:10px; border:1px solid #e6eef7; background:#fff; cursor:pointer; color:#0f1724; font-weight:500; }
-.search-input { flex:1; height:40px; border-radius:10px; padding:8px 12px;  background-color: #fffbfbff;}
+.search-input { flex:1; height:40px; border-radius:10px; padding:8px 12px; background-color: #fffbfbff; }
 
 /* table */
 .table { width:100%; border-collapse:collapse; font-size:14px; }
@@ -51,8 +63,8 @@ const styles = `
 
 /* status pills */
 .status-active { background:#ecfdf5; color:#059669; padding:6px 10px; border-radius:8px; font-weight:600; font-size:13px; }
-.status-complete { background:#f0fdf4; color:#16a34a; padding:6px 10px; border-radius:8px; font-weight:600; font-size:13px; }
-.status-pending { background:#fff7ed; color:#ea580c; padding:6px 10px; border-radius:8px; font-weight:600; font-size:13px; }
+.status-complete { background:#f0fdf4; color:#16a34a; padding:6px 10px; border-radius:8px; font-weight:600; font-size:13px; display:flex; align-items:center; gap:6px; }
+.status-pending { background:#fff7ed; color:#ea580c; padding:6px 10px; border-radius:8px; font-weight:600; font-size:13px; display:flex; align-items:center; gap:6px; }
 
 /* footer */
 .table-footer { display:flex; justify-content:space-between; align-items:center; margin-top:12px; color:#64748b; font-size:14px; }
@@ -72,66 +84,62 @@ const styles = `
 }
 `;
 
-/* inject CSS once */
 function useInjectStyles() {
   useEffect(() => {
     if (document.getElementById("token-dashboard-styles")) return;
-    const s = document.createElement("style");
-    s.id = "token-dashboard-styles";
-    s.innerHTML = styles;
-    document.head.appendChild(s);
+    const styleEl = document.createElement("style");
+    styleEl.id = "token-dashboard-styles";
+    styleEl.innerHTML = styles;
+    document.head.appendChild(styleEl);
   }, []);
 }
 
-/* ---------- small utilities ---------- */
+/* Number formatter */
 const formatNumber = (n) => {
   if (n >= 1e6) return (n / 1e6).toFixed(1) + "M";
   if (n >= 1e3) return (n / 1e3).toFixed(1) + "K";
   return n.toString();
 };
 
-/* ---------- TokenStatsCards ---------- */
+/* ---------- Token Stats Cards ---------- */
 function TokenStatsCards() {
   return (
     <div className="token-grid">
+
+      {/* Total Tokens */}
       <div className="token-card">
         <div className="icon" style={{ background: "linear-gradient(135deg,#eef2ff,#eff6ff)" }}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#2b6df6" aria-hidden>
-            <path d="M12 2a9 9 0 100 18 9 9 0 000-18z" />
-          </svg>
+          <FiCircle size={22} color="#2563eb" />
         </div>
         <div className="meta">Total Tokens Issued</div>
         <div className="value">{formatNumber(2400000)}</div>
         <div className="muted">Across 15 startups</div>
       </div>
 
+      {/* Active Tokens */}
       <div className="token-card">
         <div className="icon" style={{ background: "linear-gradient(135deg,#dffcf0,#d1fae5)" }}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#059669" aria-hidden>
-            <path d="M12 2v20M2 12h20" />
-          </svg>
+          <FiCpu size={22} color="#059669" />
         </div>
         <div className="meta">Active Tokens</div>
         <div className="value">3</div>
         <div className="muted">ERC-20 holdings</div>
       </div>
 
+      {/* Recent Activity */}
       <div className="token-card">
         <div className="icon" style={{ background: "linear-gradient(135deg,#f3e8ff,#f5f3ff)" }}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#7c3aed" aria-hidden>
-            <path d="M3 12h6l3-8 3 18 3-12h6" />
-          </svg>
+          <FiActivity size={22} color="#7c3aed" />
         </div>
         <div className="meta">Recent Activity</div>
         <div className="value">12</div>
         <div className="muted">Last 30 days</div>
       </div>
 
+      {/* Last Sync */}
       <div className="token-card">
         <div className="icon" style={{ background: "linear-gradient(135deg,#fff7ed,#fffbeb)" }}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#ea580c" aria-hidden>
-            <path d="M12 2v6M12 16v6M4 8l16 8" />
-          </svg>
+          <FiClock size={22} color="#ea580c" />
         </div>
         <div className="meta">Last Sync</div>
         <div className="value">2 mins ago</div>
@@ -141,106 +149,119 @@ function TokenStatsCards() {
   );
 }
 
-/* ---------- TokenBalanceGrowth (simple SVG line chart) ---------- */
-function TokenBalanceGrowth({ data = [30, 50, 140, 70, 110, 100, 150, 120, 110, 200], labels = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct"] }) {
-  const width = 720, height = 220, padding = 28;
-  const max = Math.max(...data) * 1.15;
-  const xStep = (width - padding * 2) / (data.length - 1);
-  const toX = (i) => padding + i * xStep;
-  const toY = (v) => height - padding - (v / max) * (height - padding * 2);
+/* ---------- TokenBalanceGrowth (chart) ---------- */
+function TokenBalanceGrowth({ data = [30, 50, 140, 70, 110, 100, 150], labels = ["Jan","Feb","Mar","Apr","May","Jun","Jul"] }) {
 
-  const path = data.map((v, i) => `${i === 0 ? "M" : "L"} ${toX(i)} ${toY(v)}`).join(" ");
-  const circles = data.map((v, i) => <circle key={i} cx={toX(i)} cy={toY(v)} r="4" fill="#4f46e5" />);
+  const width = 720, height = 220, pad = 28;
+  const max = Math.max(...data) * 1.15;
+  const xStep = (width - pad * 2) / (data.length - 1);
+
+  const X = (i) => pad + i * xStep;
+  const Y = (v) => height - pad - (v / max) * (height - pad * 2);
+
+  const path = data.map((v, i) => `${i === 0 ? "M" : "L"} ${X(i)} ${Y(v)}`).join(" ");
 
   return (
-    <div className="chart-card" style={{ paddingBottom: 14 }}>
-      <div className="chart-title">Token Balance Growth <span style={{ marginLeft:8, color:"#94a3b8", fontSize:13 }}>6-month trend of total token value</span></div>
-      <svg className="line-plot" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label="Token balance growth">
-        {/* horizontal grid */}
-        {[0, .25, .5, .75, 1].map((t, i) => (
-          <line key={i} x1={padding} x2={width - padding} y1={padding + (height - padding * 2) * t} y2={padding + (height - padding * 2) * t} stroke="#eef2ff" strokeWidth="1" />
+    <div className="chart-card">
+      <div className="chart-title">Token Balance Growth</div>
+
+      <svg className="line-plot" viewBox={`0 0 ${width} ${height}`}>
+        {[0,.25,.5,.75,1].map((t, i) => (
+          <line key={i} x1={pad} x2={width-pad} y1={pad + (height-pad*2)*t} y2={pad + (height-pad*2)*t} stroke="#eef2ff" />
         ))}
-        {/* path */}
-        <path d={path} fill="none" stroke="#4f46e5" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        {/* dots */}
-        {circles}
-        {/* bottom labels */}
-        {labels.map((l, i) => <text key={i} x={toX(i)} y={height - 6} textAnchor="middle" fontSize="11" fill="#94a3b8">{l}</text>)}
+
+        <path d={path} stroke="#4f46e5" fill="none" strokeWidth="2.5" strokeLinecap="round" />
+
+        {data.map((v, i) => (
+          <circle key={i} cx={X(i)} cy={Y(v)} r="4" fill="#4f46e5" />
+        ))}
+
+        {labels.map((l,i)=>(
+          <text key={i} x={X(i)} y={height-6} fontSize="11" textAnchor="middle" fill="#94a3b8">{l}</text>
+        ))}
       </svg>
     </div>
   );
 }
 
-/* ---------- TokenDistribution (SVG donut) ---------- */
-function TokenDistribution({ items = [{k:"EMRQ", v:45, color:"#2563eb"}, {k:"ZMED", v:35, color:"#16a34a"}, {k:"PLXR", v:20, color:"#f59e0b"}] }) {
-  const size = 220, stroke = 28, radius = (size - stroke) / 2, cx = size / 2, cy = size / 2;
-  const circumference = 2 * Math.PI * radius;
-  let offset = 0;
+/* ---------- TokenDistribution Donut ---------- */
+function TokenDistribution({ items = [
+  { k:"EMRQ", v:45, color:"#2563eb" },
+  { k:"ZMED", v:35, color:"#16a34a" },
+  { k:"PLXR", v:20, color:"#f59e0b" }
+] }) {
+
+  const size=220, stroke=28, radius=(size-stroke)/2;
+  const cx=110, cy=110, circumference=2*Math.PI*radius;
+
+  let offset=0;
 
   return (
     <div className="chart-card small">
-      <div className="chart-title">Token Distribution <span style={{ marginLeft:8, color:"#94a3b8", fontSize:13 }}>Portfolio allocation</span></div>
+      <div className="chart-title">Token Distribution</div>
 
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ display:"block", margin:"8px auto" }}>
-        {/* background ring */}
+      <svg width={size} height={size}>
         <circle cx={cx} cy={cy} r={radius} stroke="#f1f5f9" strokeWidth={stroke} fill="none" />
-        {items.map((it, idx) => {
-          const dash = (it.v / 100) * circumference;
-          const seg = (
-            <circle key={idx}
-              cx={cx} cy={cy} r={radius}
+        {items.map((it, i)=>{
+          const dash=(it.v/100)*circumference;
+          const seg =
+            <circle key={i} cx={cx} cy={cy} r={radius}
               stroke={it.color}
               strokeWidth={stroke}
-              strokeDasharray={`${dash} ${circumference - dash}`}
+              strokeDasharray={`${dash} ${circumference-dash}`}
               strokeDashoffset={-offset}
-              fill="none"
               strokeLinecap="round"
+              fill="none"
               transform={`rotate(-90 ${cx} ${cy})`}
-            />
-          );
-          offset += dash;
+            />;
+          offset+=dash;
           return seg;
         })}
-        <circle cx={cx} cy={cy} r={radius - stroke - 6} fill="#fff" />
-        <text x={cx} y={cy} textAnchor="middle" dominantBaseline="middle" fontWeight="700" fontSize="14" fill="#475569">Total</text>
+        <circle cx={cx} cy={cy} r={radius-stroke-6} fill="#fff" />
       </svg>
 
       <div className="donut-legend">
-        {items.map(it => (
-          <div key={it.k} style={{ display:"flex", alignItems:"center", gap:8 }}>
-            <span className="legend-dot" style={{ background:it.color }} />
-            <div>{it.k}</div>
+        {items.map((it)=>
+          <div key={it.k} style={{display:"flex",alignItems:"center",gap:8}}>
+            <span className="legend-dot" style={{background:it.color}}></span>
+            {it.k}
           </div>
-        ))}
+        )}
       </div>
     </div>
   );
 }
 
-/* ---------- ERC20HoldingsList ---------- */
+/* ---------- Holdings List ---------- */
 function ERC20HoldingsList() {
+
   const holdings = [
-    { code:"EMRQ", name:"EMRQ", balance:12000, value:48000, status:"Active" },
-    { code:"ZMED", name:"ZMED", balance:8500, value:31000, status:"Active" },
-    { code:"PLXR", name:"PLXR", balance:4200, value:15000, status:"Active" },
+    { code:"EMRQ", name:"EMRQ", balance:12000, value:48000 },
+    { code:"ZMED", name:"ZMED", balance:8500, value:31000 },
+    { code:"PLXR", name:"PLXR", balance:4200, value:15000 }
   ];
 
   return (
     <div className="holdings-card">
-      {holdings.map((h, i) => (
+      {holdings.map((h,i)=>(
         <div className="holding-row" key={i}>
           <div className="h-left">
-            <div className="h-badge" style={{ background:"#2563eb" }}>{h.code.slice(0,2)}</div>
+            <div className="h-badge" style={{background:"#2563eb"}}>
+              <FiPieChart size={20} color="#fff" />
+            </div>
+
             <div className="h-info">
               <div className="h-name">{h.name}</div>
               <div className="h-subtle">Token Balance</div>
             </div>
           </div>
 
-          <div style={{ textAlign:"right" }}>
-            <div style={{ fontWeight:700 }}>{h.balance.toLocaleString()}</div>
-            <div className="h-subtle">{`Value (USD) $${h.value.toLocaleString()}`}</div>
-            <div style={{ marginTop:8 }}><span className="status-active">Active</span></div>
+          <div style={{textAlign:"right"}}>
+            <div style={{fontWeight:700}}>{h.balance.toLocaleString()}</div>
+            <div className="h-subtle">Value (USD) ${h.value.toLocaleString()}</div>
+            <div style={{marginTop:8}}>
+              <span className="status-active">Active</span>
+            </div>
           </div>
         </div>
       ))}
@@ -248,25 +269,30 @@ function ERC20HoldingsList() {
   );
 }
 
-/* ---------- ERC20HoldingsTable ---------- */
+/* ---------- Table ---------- */
 function ERC20HoldingsTable() {
+
   const rows = [
-    { date:"2025-11-12", type:"SuperToken", entity:"StartupA", amount:"$25,000/TN-235B", status:"Confirmed" },
-    { date:"2025-11-12", type:"Investment", entity:"StartupA", amount:"$20,000/TN-234A", status:"Completed" },
-    { date:"2025-11-12", type:"Dividend", entity:"StartupB", amount:"$30,000/TN-236C", status:"Pending" },
-    { date:"2025-11-12", type:"Investment", entity:"Emerg Marketplace", amount:"$20,000/TN-234A", status:"Completed" },
+    {date:"2025-11-12", type:"SuperToken", entity:"StartupA", amount:"$25,000/TN-235B", status:"Confirmed"},
+    {date:"2025-11-12", type:"Investment", entity:"StartupA", amount:"$20,000/TN-234A", status:"Completed"},
+    {date:"2025-11-12", type:"Dividend", entity:"StartupB", amount:"$30,000/TN-236C", status:"Pending"},
+    {date:"2025-11-12", type:"Investment", entity:"Emerg Marketplace", amount:"$20,000/TN-234A", status:"Completed"},
   ];
 
   return (
     <div className="table-card">
+
       <div className="table-controls">
-        <div style={{ display:"flex", gap:10 }}>
-          <button className="filter-btn">Status ▾</button>
+        <button className="filter-btn">Status ▾</button>
+
+        {/* Search bar */}
+        <div style={{display:"flex", alignItems:"center", position:"relative", width:"100%"}}>
+          <FiSearch size={16} color="#94a3b8" style={{position:"absolute", left:10}} />
+          <input className="search-input" placeholder="Search" style={{paddingLeft:32}} />
         </div>
-        <input className="search-input" placeholder="Search" />
       </div>
 
-      <table className="table" role="table" aria-label="ERC20 holdings">
+      <table className="table">
         <thead>
           <tr>
             <th>Date</th>
@@ -276,15 +302,28 @@ function ERC20HoldingsTable() {
             <th>Status</th>
           </tr>
         </thead>
+
         <tbody>
-          {rows.map((r, i) => (
+          {rows.map((r,i)=>(
             <tr key={i}>
               <td>{r.date}</td>
+
               <td><span className="type-pill">{r.type}</span></td>
+
               <td>{r.entity}</td>
-              <td style={{ fontWeight:700 }}>{r.amount}</td>
+
+              <td style={{fontWeight:700}}>{r.amount}</td>
+
               <td>
-                {r.status === "Pending" ? <span className="status-pending">Pending</span> : <span className="status-complete">{r.status}</span>}
+                {r.status === "Pending" ? (
+                  <span className="status-pending">
+                    <FiAlertCircle size={14} /> Pending
+                  </span>
+                ) : (
+                  <span className="status-complete">
+                    <FiCheckCircle size={14} /> {r.status}
+                  </span>
+                )}
               </td>
             </tr>
           ))}
@@ -297,34 +336,31 @@ function ERC20HoldingsTable() {
         </div>
 
         <div className="pager">
-          <button className="page-btn">&lt;</button>
+          <button className="page-btn"><FiChevronLeft /></button>
           <button className="page-btn active">1</button>
           <button className="page-btn">2</button>
           <button className="page-btn">3</button>
-          <div style={{ alignSelf:"center" }}>...</div>
+          <span>...</span>
           <button className="page-btn">20</button>
-          <button className="page-btn">&gt;</button>
+          <button className="page-btn"><FiChevronRight /></button>
         </div>
       </div>
+
     </div>
   );
 }
 
-/* ---------- TokenDashboard (main assembly) ---------- */
+/* ---------- Main Export ---------- */
 export default function TokenDashboard() {
   useInjectStyles();
-
   return (
     <div className="token-wrap">
       <TokenStatsCards />
-
       <div className="chart-row">
         <TokenBalanceGrowth />
         <TokenDistribution />
       </div>
-
       <ERC20HoldingsList />
-
       <ERC20HoldingsTable />
     </div>
   );
